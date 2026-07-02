@@ -1,0 +1,29 @@
+version: 2
+
+models:
+  - name: stg_classic_models__order_details
+    description: Staged order line item records with cleaned column names and data types.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - order_number
+              - product_code
+              - order_line_number
+    columns:
+      - name: order_number
+        description: Order identifier for the line item.
+        data_tests:
+          - not_null
+      - name: product_code
+        description: Product identifier for the line item.
+        data_tests:
+          - not_null
+      - name: order_line_number
+        description: Line number within the order.
+        data_tests:
+          - not_null
+      - name: quantity_ordered
+        description: Quantity of product ordered on the line.
+      - name: price_each
+        description: Unit price for the product on the line.

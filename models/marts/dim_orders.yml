@@ -1,0 +1,31 @@
+version: 2
+
+models:
+  - name: dim_orders
+    description: Order header dimension for fulfillment and status reporting.
+    config:
+      contract:
+        enforced: true
+    columns:
+      - name: order_pk
+        description: Binary surrogate key for the order.
+        data_type: binary
+        data_tests:
+          - unique
+          - not_null
+      - name: required_date
+        description: Date the order is required by the customer.
+        data_type: date
+      - name: shipped_date
+        description: Date the order was shipped.
+        data_type: date
+      - name: status
+        description: Current status of the order.
+        data_type: varchar
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['Cancelled', 'Disputed', 'In Process', 'On Hold', 'Resolved', 'Shipped']
+      - name: comments
+        description: Additional comments on the order.
+        data_type: varchar

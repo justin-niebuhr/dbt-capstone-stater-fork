@@ -1,0 +1,23 @@
+version: 2
+
+models:
+  - name: stg_classic_models__orders
+    description: Staged order header records with cleaned column names and data types.
+    columns:
+      - name: order_number
+        description: Unique identifier for each order.
+        data_tests:
+          - unique
+          - not_null
+      - name: order_date
+        description: Date the order was placed.
+      - name: required_date
+        description: Date the order is required by the customer.
+      - name: shipped_date
+        description: Date the order was shipped.
+      - name: status
+        description: Current status of the order.
+      - name: comments
+        description: Additional comments on the order.
+      - name: customer_number
+        description: Customer who placed the order.

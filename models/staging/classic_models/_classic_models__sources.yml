@@ -1,0 +1,73 @@
+version: 2
+
+sources:
+  - name: classic_models
+    description: Classic Car Components in-house order processing system source tables.
+    database: sandbox
+    schema: classic_models
+    tables:
+      - name: customers
+        description: Customer master records including contact and sales rep assignment.
+        columns:
+          - name: customer_number
+            description: Unique identifier for each customer.
+          - name: customer_name
+            description: Customer business or display name.
+          - name: sales_rep_employee_number
+            description: Employee number of the assigned sales representative.
+
+      - name: employees
+        description: Employee records including office assignment and reporting hierarchy.
+        columns:
+          - name: employee_number
+            description: Unique identifier for each employee.
+          - name: office_code
+            description: Office where the employee is located.
+
+      - name: offices
+        description: Office location master records.
+        columns:
+          - name: office_code
+            description: Unique identifier for each office.
+
+      - name: order_details
+        description: Order line item details including product, quantity, and price.
+        columns:
+          - name: order_number
+            description: Order identifier for the line item.
+          - name: product_code
+            description: Product identifier for the line item.
+          - name: order_line_number
+            description: Line number within the order.
+
+      - name: orders
+        description: Order header records including dates, status, and customer.
+        columns:
+          - name: order_number
+            description: Unique identifier for each order.
+          - name: customer_number
+            description: Customer who placed the order.
+
+      - name: payments
+        description: Customer payment transactions.
+        columns:
+          - name: customer_number
+            description: Customer who made the payment.
+          - name: check_number
+            description: Check number for the payment.
+
+      - name: product_lines
+        description: Product line category definitions.
+        columns:
+          - name: product_line
+            description: Name of the product line category.
+          - name: text_description
+            description: Text description of the product line.
+
+      - name: products
+        description: Product catalog including inventory and pricing information.
+        columns:
+          - name: product_code
+            description: Unique identifier for each product.
+          - name: product_line
+            description: Product line category for the product.

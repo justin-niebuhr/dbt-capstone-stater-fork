@@ -1,0 +1,27 @@
+version: 2
+
+models:
+  - name: stg_classic_models__offices
+    description: Staged office location records with cleaned column names and data types.
+    columns:
+      - name: office_code
+        description: Unique identifier for each office.
+        data_tests:
+          - unique
+          - not_null
+      - name: city
+        description: Office city.
+      - name: phone
+        description: Office phone number.
+      - name: address_line1
+        description: Primary office address line.
+      - name: address_line2
+        description: Secondary office address line.
+      - name: state
+        description: Office state or province.
+      - name: country
+        description: Office country.
+      - name: postal_code
+        description: Office postal code.
+      - name: territory
+        description: Sales territory for the office.

@@ -1,0 +1,51 @@
+version: 2
+
+models:
+  - name: dim_customers
+    description: Customer dimension for order and payment reporting.
+    config:
+      contract:
+        enforced: true
+    columns:
+      - name: customer_pk
+        description: Binary surrogate key for the customer.
+        data_type: binary
+        data_tests:
+          - unique
+          - not_null
+      - name: customer_name
+        description: Customer business or display name.
+        data_type: varchar
+      - name: customer_last_name
+        description: Customer last name.
+        data_type: varchar
+      - name: customer_first_name
+        description: Customer first name.
+        data_type: varchar
+      - name: sales_rep_employee_number
+        description: Employee number of the assigned sales representative.
+        data_type: number
+      - name: credit_limit
+        description: Maximum credit extended to the customer.
+        data_type: float
+      - name: phone
+        description: Customer contact phone number.
+        data_type: varchar
+      - name: address_line1
+        description: Primary address line.
+        data_type: varchar
+      - name: address_line2
+        description: Secondary address line.
+        data_type: varchar
+      - name: city
+        description: Customer city.
+        data_type: varchar
+      - name: state
+        description: Customer state or province.
+        data_type: varchar
+      - name: postal_code
+        description: Customer postal code.
+        data_type: varchar
+      - name: country
+        description: Customer country.
+        data_type: varchar

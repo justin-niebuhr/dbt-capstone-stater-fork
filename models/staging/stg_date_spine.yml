@@ -1,0 +1,14 @@
+version: 2
+
+models:
+  - name: stg_date_spine
+    description: Daily date spine covering the ClassicModels dataset date range.
+    time_spine:
+      standard_granularity_column: date_day
+    columns:
+      - name: date_day
+        description: Calendar date for each day in the spine.
+        granularity: day
+        data_tests:
+          - unique
+          - not_null

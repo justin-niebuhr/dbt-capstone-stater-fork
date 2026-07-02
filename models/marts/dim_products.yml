@@ -1,0 +1,30 @@
+version: 2
+
+models:
+  - name: dim_products
+    description: Product dimension for catalog and inventory reporting.
+    config:
+      contract:
+        enforced: true
+    columns:
+      - name: product_pk
+        description: Binary surrogate key for the product.
+        data_type: binary
+        data_tests:
+          - unique
+          - not_null
+      - name: product_name
+        description: Name of the product.
+        data_type: varchar
+      - name: product_line
+        description: Product line category.
+        data_type: varchar
+      - name: product_scale
+        description: Scale of the product model.
+        data_type: varchar
+      - name: product_vendor
+        description: Vendor supplying the product.
+        data_type: varchar
+      - name: product_description
+        description: Short description of the product.
+        data_type: varchar

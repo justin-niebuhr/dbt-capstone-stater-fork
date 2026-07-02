@@ -1,0 +1,24 @@
+version: 2
+
+models:
+  - name: int_orders
+    description: Order header records enriched with binary surrogate keys.
+    columns:
+      - name: order_pk
+        description: Binary surrogate key for the order dimension.
+        data_tests:
+          - unique
+          - not_null
+      - name: order_number
+        description: Natural key for the order.
+        data_tests:
+          - unique
+          - not_null
+      - name: required_date
+        description: Date the order is required by the customer.
+      - name: shipped_date
+        description: Date the order was shipped.
+      - name: status
+        description: Current status of the order.
+      - name: comments
+        description: Additional comments on the order.

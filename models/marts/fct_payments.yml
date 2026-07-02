@@ -1,0 +1,39 @@
+version: 2
+
+models:
+  - name: fct_payments
+    description: Payment fact table for cash flow and receivables reporting.
+    config:
+      contract:
+        enforced: true
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - customer_pk
+              - check_number
+    columns:
+      - name: customer_pk
+        description: Foreign key to the customer dimension.
+        data_type: binary
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_customers')
+                field: customer_pk
+      - name: check_number
+        description: Check number for the payment.
+        data_type: varchar
+        data_tests:
+          - not_null
+      - name: payment_date
+        description: Date the payment was received.
+        data_type: date
+        data_tests:
+          - not_null
+      - name: amount
+        description: Payment amount.
+        data_type: float
+        data_tests:
+          - not_null

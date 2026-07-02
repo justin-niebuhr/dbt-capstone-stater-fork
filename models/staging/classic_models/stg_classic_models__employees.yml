@@ -1,0 +1,25 @@
+version: 2
+
+models:
+  - name: stg_classic_models__employees
+    description: Staged employee records with cleaned column names and data types.
+    columns:
+      - name: employee_number
+        description: Unique identifier for each employee.
+        data_tests:
+          - unique
+          - not_null
+      - name: last_name
+        description: Employee last name.
+      - name: first_name
+        description: Employee first name.
+      - name: extension
+        description: Office phone extension.
+      - name: email
+        description: Employee email address.
+      - name: office_code
+        description: Office where the employee is located.
+      - name: reports_to
+        description: Employee number of the manager.
+      - name: job_title
+        description: Employee job title.

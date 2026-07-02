@@ -1,0 +1,30 @@
+version: 2
+
+models:
+  - name: dim_date
+    description: Date dimension for temporal analysis of orders and payments.
+    config:
+      contract:
+        enforced: true
+    columns:
+      - name: date_day
+        description: Calendar date primary key.
+        data_type: date
+        data_tests:
+          - unique
+          - not_null
+      - name: date_year
+        description: Four-digit calendar year.
+        data_type: number
+      - name: date_quarter
+        description: Calendar quarter number.
+        data_type: number
+      - name: date_month
+        description: Calendar month number.
+        data_type: number
+      - name: date_week
+        description: Calendar week number.
+        data_type: number
+      - name: date_day_of_month
+        description: Day of the month.
+        data_type: number

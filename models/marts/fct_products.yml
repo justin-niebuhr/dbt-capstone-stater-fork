@@ -1,0 +1,35 @@
+version: 2
+
+models:
+  - name: fct_products
+    description: Product inventory fact table for stock and pricing analysis.
+    config:
+      contract:
+        enforced: true
+    columns:
+      - name: product_pk
+        description: Foreign key to the product dimension.
+        data_type: binary
+        data_tests:
+          - unique
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_products')
+                field: product_pk
+      - name: quantity_in_stock
+        description: Current quantity in inventory.
+        data_type: number
+        data_tests:
+          - not_null
+      - name: buy_price
+        description: Wholesale purchase price.
+        data_type: float
+      - name: msrp
+        description: Manufacturer suggested retail price.
+        data_type: float
+      - name: snapshot_date
+        description: Date the inventory snapshot was captured.
+        data_type: date
+        data_tests:
+          - not_null

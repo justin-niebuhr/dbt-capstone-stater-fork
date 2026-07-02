@@ -1,0 +1,58 @@
+version: 2
+
+models:
+  - name: int_order_details
+    description: Order line items joined to orders, customers, and products with surrogate keys.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - order_pk
+              - product_pk
+              - customer_pk
+              - order_line_number
+    columns:
+      - name: order_pk
+        description: Binary surrogate key for the order.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('int_orders')
+                field: order_pk
+      - name: product_pk
+        description: Binary surrogate key for the product.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('int_products')
+                field: product_pk
+      - name: customer_pk
+        description: Binary surrogate key for the customer.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('int_customers')
+                field: customer_pk
+      - name: order_number
+        description: Natural key for the order.
+      - name: product_code
+        description: Natural key for the product.
+      - name: order_line_number
+        description: Line number within the order.
+        data_tests:
+          - not_null
+      - name: quantity_ordered
+        description: Quantity of product ordered on the line.
+        data_tests:
+          - dbt_utils.expression_is_true:
+              arguments:
+                expression: "> 0"
+      - name: price_each
+        description: Unit price for the product on the line.
+      - name: order_date
+        description: Date the order was placed.
+        data_tests:
+          - not_null

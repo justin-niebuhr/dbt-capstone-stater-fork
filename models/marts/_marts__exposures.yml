@@ -1,0 +1,22 @@
+version: 2
+
+exposures:
+  - name: classic_car_orders_reporting
+    label: Classic Car Orders Reporting
+    type: dashboard
+    maturity: medium
+    description: >
+      Executive and operational dashboard for Classic Car Components covering
+      order revenue, payment collections, and inventory levels to support
+      transaction reporting and warehouse optimization decisions.
+    depends_on:
+      - ref('fct_orders')
+      - ref('fct_payments')
+      - ref('fct_products')
+      - ref('dim_customers')
+      - ref('dim_orders')
+      - ref('dim_products')
+      - ref('dim_date')
+    owner:
+      name: Classic Car Components Analytics
+      email: analytics@classiccarcomponents.com

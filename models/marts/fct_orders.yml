@@ -1,0 +1,70 @@
+version: 2
+
+models:
+  - name: fct_orders
+    description: Order line fact table for revenue and order volume reporting.
+    config:
+      contract:
+        enforced: true
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - order_pk
+              - product_pk
+              - customer_pk
+              - order_line_number
+    columns:
+      - name: order_pk
+        description: Foreign key to the order dimension.
+        data_type: binary
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_orders')
+                field: order_pk
+      - name: product_pk
+        description: Foreign key to the product dimension.
+        data_type: binary
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_products')
+                field: product_pk
+      - name: customer_pk
+        description: Foreign key to the customer dimension.
+        data_type: binary
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_customers')
+                field: customer_pk
+      - name: order_line_number
+        description: Line number within the order.
+        data_type: number
+        data_tests:
+          - not_null
+      - name: product_code
+        description: Natural key for the product on the order line.
+        data_type: varchar
+      - name: quantity_ordered
+        description: Quantity of product ordered on the line.
+        data_type: number
+        data_tests:
+          - not_null
+          - dbt_utils.expression_is_true:
+              arguments:
+                expression: "> 0"
+      - name: order_date
+        description: Date the order was placed.
+        data_type: date
+        data_tests:
+          - not_null
+      - name: price_each
+        description: Unit price for the product on the line.
+        data_type: float
+        data_tests:
+          - not_null

@@ -1,0 +1,4 @@
+groups:
+  - name: dim_model
+    owner:
+      name: Classic Car Components Analytics

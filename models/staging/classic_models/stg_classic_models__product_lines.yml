@@ -1,0 +1,17 @@
+version: 2
+
+models:
+  - name: stg_classic_models__product_lines
+    description: Staged product line category records with cleaned column names and data types.
+    columns:
+      - name: product_line
+        description: Name of the product line category.
+        data_tests:
+          - unique
+          - not_null
+      - name: text_description
+        description: Text description of the product line.
+        data_tests:
+          - not_null
+      - name: html_description
+        description: HTML description of the product line.

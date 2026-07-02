@@ -1,0 +1,29 @@
+version: 2
+
+models:
+  - name: stg_classic_models__products
+    description: Staged product catalog records with cleaned column names and data types.
+    columns:
+      - name: product_code
+        description: Unique identifier for each product.
+        data_tests:
+          - unique
+          - not_null
+      - name: product_name
+        description: Name of the product.
+      - name: product_line
+        description: Product line category for the product.
+      - name: product_scale
+        description: Scale of the product model.
+      - name: product_vendor
+        description: Vendor supplying the product.
+      - name: product_description
+        description: Short description of the product.
+      - name: quantity_in_stock
+        description: Current quantity in inventory.
+      - name: buy_price
+        description: Wholesale purchase price.
+      - name: msrp
+        description: Manufacturer suggested retail price.
+      - name: text_description
+        description: Product line text description reference.

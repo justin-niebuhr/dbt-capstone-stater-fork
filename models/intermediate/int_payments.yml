@@ -1,0 +1,30 @@
+version: 2
+
+models:
+  - name: int_payments
+    description: Payment records joined to customers with surrogate keys.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - customer_pk
+              - check_number
+    columns:
+      - name: customer_pk
+        description: Binary surrogate key for the customer.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('int_customers')
+                field: customer_pk
+      - name: customer_number
+        description: Natural key for the customer.
+      - name: check_number
+        description: Check number for the payment.
+        data_tests:
+          - not_null
+      - name: payment_date
+        description: Date the payment was received.
+      - name: amount
+        description: Payment amount.

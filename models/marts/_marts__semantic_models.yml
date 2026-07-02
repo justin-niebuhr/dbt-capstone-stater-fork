@@ -1,0 +1,171 @@
+version: 2
+
+semantic_models:
+  - name: fct_orders_semantic
+    description: Semantic model for order line revenue and volume metrics.
+    model: ref('fct_orders')
+    defaults:
+      agg_time_dimension: order_date
+    entities:
+      - name: order_line
+        type: primary
+        expr: order_line_number
+      - name: order
+        type: foreign
+        expr: order_pk
+      - name: product
+        type: foreign
+        expr: product_pk
+      - name: customer
+        type: foreign
+        expr: customer_pk
+    dimensions:
+      - name: order_line_number
+        type: categorical
+        expr: order_line_number
+      - name: product_code
+        type: categorical
+        expr: product_code
+      - name: order_date
+        type: time
+        type_params:
+          time_granularity: day
+        expr: order_date
+    measures:
+      - name: order_line_count
+        description: Count of order line items.
+        agg: count
+        expr: "1"
+      - name: total_quantity_ordered
+        description: Total units ordered across all order lines.
+        agg: sum
+        expr: quantity_ordered
+      - name: total_order_revenue
+        description: Total revenue from order lines.
+        agg: sum
+        expr: quantity_ordered * price_each
+      - name: distinct_ordering_customers
+        description: Count of distinct customers with orders.
+        agg: count_distinct
+        expr: customer_pk
+
+  - name: fct_payments_semantic
+    description: Semantic model for payment collection metrics.
+    model: ref('fct_payments')
+    defaults:
+      agg_time_dimension: payment_date
+    entities:
+      - name: payment
+        type: primary
+        expr: customer_pk || check_number
+      - name: customer
+        type: foreign
+        expr: customer_pk
+    dimensions:
+      - name: payment_date
+        type: time
+        type_params:
+          time_granularity: day
+        expr: payment_date
+      - name: check_number
+        type: categorical
+        expr: check_number
+    measures:
+      - name: payment_count
+        description: Count of payment transactions.
+        agg: count
+        expr: "1"
+      - name: total_payment_amount
+        description: Total payment amount collected.
+        agg: sum
+        expr: amount
+
+  - name: fct_products_semantic
+    description: Semantic model for inventory and pricing metrics.
+    model: ref('fct_products')
+    defaults:
+      agg_time_dimension: snapshot_date
+    entities:
+      - name: product
+        type: primary
+        expr: product_pk
+    dimensions:
+      - name: snapshot_date
+        type: time
+        type_params:
+          time_granularity: day
+        expr: snapshot_date
+      - name: quantity_in_stock
+        type: categorical
+        expr: quantity_in_stock
+    measures:
+      - name: total_inventory_units
+        description: Total units currently in stock.
+        agg: sum
+        expr: quantity_in_stock
+      - name: total_inventory_value
+        description: Total inventory value at buy price.
+        agg: sum
+        expr: quantity_in_stock * buy_price
+
+metrics:
+  - name: total_order_revenue
+    label: Total Order Revenue
+    description: Sum of order line revenue across all orders.
+    type: simple
+    type_params:
+      measure: total_order_revenue
+    config:
+      meta:
+        domain: sales
+
+  - name: total_payment_amount
+    label: Total Payment Amount
+    description: Sum of all customer payment amounts.
+    type: simple
+    type_params:
+      measure: total_payment_amount
+    config:
+      meta:
+        domain: finance
+
+  - name: order_line_count
+    label: Order Line Count
+    description: Total number of order line items.
+    type: simple
+    type_params:
+      measure: order_line_count
+    config:
+      meta:
+        domain: sales
+
+  - name: average_order_line_value
+    label: Average Order Line Value
+    description: Average revenue per order line.
+    type: ratio
+    type_params:
+      numerator: total_order_revenue
+      denominator: order_line_count
+    config:
+      meta:
+        domain: sales
+
+  - name: total_inventory_value
+    label: Total Inventory Value
+    description: Total warehouse inventory value at buy price.
+    type: simple
+    type_params:
+      measure: total_inventory_value
+    config:
+      meta:
+        domain: inventory
+
+  - name: distinct_ordering_customers
+    label: Distinct Ordering Customers
+    description: Number of unique customers with orders.
+    type: simple
+    type_params:
+      measure: distinct_ordering_customers
+    config:
+      meta:
+        domain: sales
